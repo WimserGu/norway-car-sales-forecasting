@@ -1,0 +1,99 @@
+{
+  "sales_file": "Norway_monthly_car_sale.xlsx",
+  "sales_sheet": "Sheet2",
+  "indicators_file": "indicators/All_indicators.xlsx",
+  "output_dir": "results/private/2025_holdout",
+  "train_end": "2024-12-01",
+  "holdout_start": "2025-01-01",
+  "holdout_end": "2025-12-01",
+  "horizons": [1, 3, 6, 9],
+  "target_brands": null,
+  "exog_columns": [
+    "market_size",
+    "BEV_share",
+    "oil_price_USD_barrel",
+    "electricity_price_EUR_MWh",
+    "CPI_index_2015_100",
+    "ER_NorgesBank_USD_NOK_M",
+    "Interest_rate_3M_interbank_pct",
+    "UNRATE_OECD_pct_M"
+  ],
+  "y_lags": [1, 2, 3, 6, 12],
+  "exog_lags": [1, 2, 3, 6, 12],
+  "ridge_alphas": [0.1, 1.0, 10.0, 100.0],
+  "hgb_grid": [
+    {
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 5,
+      "l2_regularization": 0.0
+    },
+    {
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 5,
+      "l2_regularization": 0.1
+    },
+    {
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 5,
+      "l2_regularization": 0.0
+    },
+    {
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 10,
+      "l2_regularization": 0.1
+    }
+  ],
+  "sarima_grid": [
+    {
+      "order": [0, 1, 1],
+      "seasonal_order": [0, 1, 1, 12],
+      "trend": "n"
+    },
+    {
+      "order": [1, 1, 1],
+      "seasonal_order": [0, 1, 1, 12],
+      "trend": "n"
+    },
+    {
+      "order": [1, 1, 1],
+      "seasonal_order": [1, 1, 0, 12],
+      "trend": "n"
+    },
+    {
+      "order": [2, 1, 1],
+      "seasonal_order": [0, 1, 1, 12],
+      "trend": "n"
+    }
+  ],
+  "ets_grid": [
+    {
+      "trend": null,
+      "seasonal": "add",
+      "damped_trend": false
+    },
+    {
+      "trend": "add",
+      "seasonal": "add",
+      "damped_trend": false
+    },
+    {
+      "trend": "add",
+      "seasonal": "add",
+      "damped_trend": true
+    },
+    {
+      "trend": "add",
+      "seasonal": null,
+      "damped_trend": true
+    }
+  ],
+  "n_jobs": 1
+}

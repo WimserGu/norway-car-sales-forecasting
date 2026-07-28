@@ -1,0 +1,31 @@
+Brand,Model,trend,seasonal,damped_trend,aic,order,seasonal_order,Horizon,alpha,cv_rmse,learning_rate,max_depth,max_leaf_nodes,min_samples_leaf,l2_regularization
+SampleBrand_A,ets,add,add,True,-485.20209798194776,,,,,,,,,,
+SampleBrand_A,sarima,n,,,-164.95967529064316,"[1, 1, 1]","[0, 1, 1, 12]",,,,,,,,
+SampleBrand_A,ridge,,,,,,,1.0,100.0,65.29545388666583,,,,,
+SampleBrand_A,hgb,,,,,,,1.0,,83.36655119931117,0.1,3.0,31.0,10.0,0.1
+SampleBrand_A,ridge,,,,,,,3.0,10.0,57.55297011078419,,,,,
+SampleBrand_A,hgb,,,,,,,3.0,,68.79923966751356,0.1,3.0,31.0,10.0,0.1
+SampleBrand_A,ridge,,,,,,,6.0,100.0,54.663520641216074,,,,,
+SampleBrand_A,hgb,,,,,,,6.0,,71.68229433846355,0.1,3.0,31.0,10.0,0.1
+SampleBrand_A,ridge,,,,,,,9.0,100.0,58.87848212414675,,,,,
+SampleBrand_A,hgb,,,,,,,9.0,,71.62490489273985,0.05,2.0,15.0,5.0,0.1
+SampleBrand_B,ets,add,add,False,-455.12392724096304,,,,,,,,,,
+SampleBrand_B,sarima,n,,,-138.0371752732855,"[1, 1, 1]","[0, 1, 1, 12]",,,,,,,,
+SampleBrand_B,ridge,,,,,,,1.0,100.0,102.42533388941838,,,,,
+SampleBrand_B,hgb,,,,,,,1.0,,106.33004659794236,0.1,3.0,31.0,10.0,0.1
+SampleBrand_B,ridge,,,,,,,3.0,100.0,109.45218656851799,,,,,
+SampleBrand_B,hgb,,,,,,,3.0,,100.82211069866166,0.05,3.0,31.0,5.0,0.0
+SampleBrand_B,ridge,,,,,,,6.0,100.0,111.37973915135224,,,,,
+SampleBrand_B,hgb,,,,,,,6.0,,92.95921495035161,0.05,2.0,15.0,5.0,0.1
+SampleBrand_B,ridge,,,,,,,9.0,100.0,107.41662882564063,,,,,
+SampleBrand_B,hgb,,,,,,,9.0,,97.4127292747945,0.03,2.0,15.0,5.0,0.0
+SampleBrand_C,ets,add,add,False,-445.9646842719805,,,,,,,,,,
+SampleBrand_C,sarima,n,,,-125.10412926570638,"[0, 1, 1]","[0, 1, 1, 12]",,,,,,,,
+SampleBrand_C,ridge,,,,,,,1.0,100.0,170.4998810376616,,,,,
+SampleBrand_C,hgb,,,,,,,1.0,,172.03974626766382,0.1,3.0,31.0,10.0,0.1
+SampleBrand_C,ridge,,,,,,,3.0,100.0,169.57873239410057,,,,,
+SampleBrand_C,hgb,,,,,,,3.0,,166.9659398340497,0.1,3.0,31.0,10.0,0.1
+SampleBrand_C,ridge,,,,,,,6.0,100.0,159.38436879370155,,,,,
+SampleBrand_C,hgb,,,,,,,6.0,,165.6069116231228,0.05,2.0,15.0,5.0,0.1
+SampleBrand_C,ridge,,,,,,,9.0,100.0,159.8992598563755,,,,,
+SampleBrand_C,hgb,,,,,,,9.0,,156.94663905587458,0.05,3.0,31.0,5.0,0.0

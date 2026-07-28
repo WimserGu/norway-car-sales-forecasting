@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Private source data
+Norway_monthly_car_sale.xlsx
+Master_thesis.pdf
+indicators/*.xls
+indicators/*.xlsx
+indicators/*.csv
+config/private_experiment.json
+
+# Local experiment outputs
+results/private/
+data/private/
