@@ -13,6 +13,7 @@ from src.forecast_pipeline import (
     load_private_dataset,
 )
 from src.generate_public_sample import generate_indicators, generate_sales
+from src.thesis_replication import drift_predict, feature_columns, naive_predict
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -75,6 +76,28 @@ class PublicDataTests(unittest.TestCase):
         self.assertTrue(np.isfinite(statistic))
         self.assertGreaterEqual(pvalue, 0)
         self.assertLessEqual(pvalue, 1)
+
+    def test_thesis_benchmarks_match_definitions(self) -> None:
+        index = pd.date_range("2020-01-01", periods=4, freq="MS")
+        series = pd.Series([10.0, 15.0, 20.0, 25.0], index=index)
+
+        self.assertEqual(naive_predict(series, index[-1]), 25.0)
+        self.assertEqual(drift_predict(series, index[-1], horizon=3), 40.0)
+
+    def test_hybrid_target_columns_are_never_regressors(self) -> None:
+        direct = pd.DataFrame(
+            columns=[
+                "Month",
+                "target_month",
+                "target",
+                "Sales",
+                "sales_lag_1",
+                "arima_base_forecast",
+                "residual_target",
+            ]
+        )
+
+        self.assertEqual(feature_columns(direct), ["sales_lag_1"])
 
 
 if __name__ == "__main__":

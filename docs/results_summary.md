@@ -1,4 +1,4 @@
-# 2025 holdout summary
+# Methodological extension: 2025 holdout summary
 
 This note summarizes the latest private-data run without exposing raw sales values.
 
