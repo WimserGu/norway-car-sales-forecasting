@@ -14,6 +14,7 @@ indicators/*.xls
 indicators/*.xlsx
 indicators/*.csv
 config/private_experiment.json
+config/private_thesis_replication.json
 
 # Local experiment outputs
 results/private/
